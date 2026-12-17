@@ -78,15 +78,22 @@
             "/projects/supportai/s6.png"
           ],
           "url": "https://supportiq-ai-ten.vercel.app/"
+        },
+         {
+          "id": "5",
+          "title": "Predictra Intelligent Analytics",
+          "description": "**Predictra – My Intelligent Analytics** is an AI-powered business intelligence and predictive analytics platform designed to help businesses make smarter, data-driven decisions. Built using React and TypeScript for the frontend, Go (Golang) for the backend, Python with Pandas and Scikit-learn for machine learning, FastAPI for ML model integration, and PostgreSQL (Supabase) for data storage, the platform provides intelligent customer churn prediction, customer risk analysis, probability scoring, interactive dashboards, and prediction history tracking. Deployed using Vercel and Render, Predictra transforms raw business data into actionable insights, helping organizations understand customer behavior, identify potential churn risks, and improve business performance.(Still in development phase)",
+          "images": [
+            "/projects/predictra/p1.png",
+            "/projects/predictra/p2.png"
+           
+          ],
+          "url": "https://churm-anaysis.vercel.app"
         }
        
       ]
-    },
-    {
-      "id": "3",
-      "title": "AI & Machine Learning",
-      "works": []
     }
+   
   ],
   "services": [
     {
