@@ -8,38 +8,22 @@ import { stagger } from "../animations";
 import Footer from "../components/Footer";
 import Head from "next/head";
 import Cursor from "../components/Cursor";
+import Skills from "../components/sections/Skills";
+import Experience from "../components/sections/Experience";
+import Education from "../components/sections/Education";
+import Projects from "../components/sections/Projects";
 
 // Local Data
 import data from "../data/portfolio.json";
 import IDCard from "../components/Idcard/IDCard";
+import Services from "../components/sections/Services";
 
 export default function Home() {
-  // Refs
-  const workRef = useRef();
-  const aboutRef = useRef();
-
+  // Refs for the hero text entrance animation
   const textOne = useRef();
   const textTwo = useRef();
   const textThree = useRef();
   const textFour = useRef();
-
-  // Handling Work Scroll
-  const handleWorkScroll = () => {
-    window.scrollTo({
-      top: workRef.current.offsetTop,
-      left: 0,
-      behavior: "smooth",
-    });
-  };
-
-  // Handling About Scroll
-  const handleAboutScroll = () => {
-    window.scrollTo({
-      top: aboutRef.current.offsetTop,
-      left: 0,
-      behavior: "smooth",
-    });
-  };
 
   // Text Animation
   useIsomorphicLayoutEffect(() => {
@@ -66,9 +50,11 @@ export default function Home() {
         overflow-hidden
         bg-[#06142f]
         text-white
-        ${data.showCursor && "cursor-none"}
       `}
     >
+      {/* Ambient background */}
+      <div className="site-background" aria-hidden="true" />
+
       {/* Custom Cursor */}
       {data.showCursor && <Cursor />}
 
@@ -125,18 +111,18 @@ export default function Home() {
 
       {/* ================= PAGE CONTAINER ================= */}
 
-      <div className="container mx-auto mb-10">
+      <div className="relative z-10 mx-auto mb-10 w-full max-w-[1440px]">
         {/* ================= HEADER ================= */}
 
-        <Header
-          handleWorkScroll={handleWorkScroll}
-          handleAboutScroll={handleAboutScroll}
-        />
+        <Header />
+
 
         {/* ================= HERO SECTION ================= */}
 
-        <div
+        <section
+          id="home"
           className="
+            scroll-mt-28
             flex
             flex-col
             laptop:flex-row
@@ -269,150 +255,18 @@ export default function Home() {
           >
             <IDCard />
           </div>
-        </div>
+        </section>
 
         {/* ================= WORK ================= */}
 
-        <div
-          className="
-            mt-20
-            laptop:mt-32
-            p-2
-            laptop:p-0
-          "
-          ref={workRef}
-        >
-          <h1
-            className="
-              text-2xl
-              tablet:text-3xl
-              font-bold
-              text-white
-            "
-          >
-            Work<span className="text-blue-500">.</span>
-          </h1>
-          <div className="mt-8 laptop:mt-10 space-y-12">
-            {data.projects.map((section) => (
-              <div key={section.id} className="w-full">
-                {/* Category Title */}
-                <h2 className="mb-6 text-2xl font-bold text-white">
-                  {section.title}
-                </h2>
+        <Skills />
+        {/* Experience */}
+        <Experience />
 
-                {/* Projects Grid */}
-                <div
-                  className="
-        grid
-        grid-cols-1
-        tablet:grid-cols-2
-        laptop:grid-cols-2
-        gap-6
-      "
-                >
-                  {section.works.map((project) => (
-                    <WorkCard
-                      key={project.id}
-                      images={project.images}
-                      name={project.title}
-                      description={project.description}
-                      onClick={() =>
-                        window.open(
-                          project.url,
-                          "_blank",
-                          "noopener,noreferrer",
-                        )
-                      }
-                    />
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>{" "}
-        </div>
-
-        {/* ================= SERVICES ================= */}
-
-        <div
-          className="
-            mt-20
-            laptop:mt-32
-            p-2
-            laptop:p-0
-          "
-        >
-          <h1
-            className="
-              tablet:m-10
-              text-2xl
-              tablet:text-3xl
-              font-bold
-              text-white
-            "
-          >
-            Services<span className="text-blue-500">.</span>
-          </h1>
-
-          <div
-            className="
-              mt-8
-              tablet:m-10
-              grid
-              grid-cols-1
-              laptop:grid-cols-2
-              gap-6
-            "
-          >
-            {data.services.map((service, index) => (
-              <ServiceCard
-                key={index}
-                name={service.title}
-                description={service.description}
-              />
-            ))}
-          </div>
-        </div>
-
-        {/* ================= ABOUT ================= */}
-
-        <div
-          className="
-            mt-20
-            laptop:mt-40
-            p-2
-            laptop:p-0
-          "
-          ref={aboutRef}
-        >
-          <h1
-            className="
-              tablet:m-10
-              text-2xl
-              tablet:text-3xl
-              font-bold
-              text-white
-            "
-          >
-            About<span className="text-blue-500">.</span>
-          </h1>
-
-          <p
-            className="
-              tablet:m-10
-              mt-5
-              text-xl
-              laptop:text-3xl
-              leading-relaxed
-              text-blue-100/80
-              w-full
-              laptop:w-3/5
-            "
-          >
-            {data.aboutpara}
-          </p>
-        </div>
-
-        {/* ================= FOOTER ================= */}
+        {/* Education */}
+        <Education />
+        <Projects />
+        <Services/>
 
         <Footer />
       </div>
