@@ -139,7 +139,7 @@ export default function Services() {
               Have a project in mind?
             </h3>
             <p className="mt-2 text-sm leading-6 text-slate-400">
-              Let's discuss how technology can help bring your idea to life.
+              Let&apos;s discuss how technology can help bring your idea to life.
             </p>
           </div>
 
@@ -147,7 +147,7 @@ export default function Services() {
             href="#contact"
             className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-xl bg-blue-500 px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-blue-400 hover:shadow-lg hover:shadow-blue-500/20 tablet:mt-0"
           >
-            Let's Work Together
+            Let&apos;s Work Together
             <span>↗</span>
           </a>
         </div>
